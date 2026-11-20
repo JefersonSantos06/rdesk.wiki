@@ -1,0 +1,1 @@
+Esta wiki é gerada a partir da pasta [docs/](https://github.com/JefersonSantos06/rdesk/tree/main/docs) do repositório. Para corrigir algo, mude lá: edições feitas aqui são apagadas na próxima atualização.
