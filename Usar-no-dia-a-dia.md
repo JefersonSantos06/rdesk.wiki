@@ -31,6 +31,31 @@ compartilhados com você e os salvos neste aparelho para a rede local.
 Se a janela de um computador já estiver aberta, **Mostrar** (no lugar de *Conectar*) traz
 ela para a frente. **Arquivos** e **Terminal** também abrem direto nela.
 
+## Mais de um servidor
+
+Você pode entrar em vários servidores rdesk no mesmo app: o seu, o da empresa X, o da
+empresa Y. Cada um com o e-mail que você usa nele (podem ser e-mails diferentes, e até dois
+e-mails no mesmo servidor).
+
+O app mostra **um servidor de cada vez**. A lista de computadores, os grupos e o admin são
+sempre os do servidor em uso, e nada de um aparece no outro.
+
+- **Trocar**: clique na conta no pé da barra lateral (nome do servidor e e-mail). Abre a
+  lista dos servidores salvos; escolha outro. Os outros continuam logados (cada um pelos
+  seus 10 dias), então trocar não pede login de novo.
+- **Adicionar**: no mesmo menu, **Adicionar servidor**. Entre pelo navegador como sempre;
+  o novo servidor fica salvo e passa a ser o em uso. **Voltar** desiste e fica no atual.
+- **Gerenciar**: em *Configurações → Conta* ficam o servidor em uso e os **outros
+  servidores**, cada um com **Usar** e **⋯ → Sair**.
+- Se o login de um servidor terminou (10 dias, ou o admin encerrou), ele continua na lista
+  com *entre de novo*: escolhê-lo abre o login já com o endereço dele.
+
+As **janelas já abertas continuam** quando você troca: cada uma fica no servidor de onde
+veio (o título mostra o servidor e o e-mail) e reconecta por ele.
+
+O **host** deste computador não muda com a troca: ele continua cadastrado no servidor em
+que foi cadastrado e acessível por quem tem acesso lá.
+
 ## Conectar
 
 1. Selecione o computador e clique em **Conectar**.
@@ -50,7 +75,7 @@ ela voltar):
 | ● nome · **ms** | quem você está acessando e a latência (passe o mouse para ver se a ligação é direta ou pelo relay) |
 | **Monitor** | escolher qual tela ver, se o outro tiver várias; *Atualizar imagem* se algo ficou estranho |
 | **Qualidade** | *Auto* (se adapta à conexão: baixa a qualidade e o tamanho quando ela não acompanha, sobe quando folga; mostra o que escolheu), *Velocidade* (mais fluido, menos nítido), *Qualidade* (mais nítido); ou ajuste o fps e a qualidade à mão. Muda na hora. |
-| **Teclas** | enviar **Ctrl+Alt+Del** e a **tecla Windows** (em computadores Windows), **Alt+Tab**, e ligar as **teclas de Mac** |
+| **Teclas** | enviar **Ctrl+Alt+Del** e a **tecla Windows** (em computadores Windows), **Alt+Tab**, **Caps Lock**, **Num Lock**, e ligar as **teclas de Mac** |
 | **Sessão** | ouvir o som do computador, **tela preta lá**, **bloquear o teclado e o mouse de lá**, **túnel de porta** e **reiniciar** (normal ou em modo de segurança). Aparece o que o outro computador oferece. |
 | **Arquivos** | abre o painel de arquivos |
 | **Terminal** | abre o painel de terminal |
@@ -66,6 +91,12 @@ Quando a janela é estreita, os botões viram só ícones (passe o mouse para ve
 - **Do Mac para Windows/Linux**: as **teclas de Mac** vêm ligadas: **Cmd** vira **Ctrl**
   (então Cmd+C copia), o **Option esquerdo** vira a tecla **Windows**, e o **Control** vira
   **Alt**. O Option direito continua AltGr. Desligue em *Teclas* se preferir.
+- **Caps Lock** e **Num Lock** acompanham o seu teclado: ao conectar, ao voltar para a
+  janela e sempre que você os liga ou desliga, o outro computador fica igual (Windows e Linux
+  com X11). O Mac não tem Num Lock (o teclado numérico dele sempre digita números): o do
+  outro computador fica como está, e a tecla Clear de um teclado numérico de Mac faz as vezes
+  dele. Em computadores com uma versão anterior do rdesk, ou para mudá-los só lá, use
+  *Teclas* → *Caps Lock* ou *Num Lock*.
 - Atalhos do seu próprio sistema (como Alt+Tab no Windows) ficam com o seu computador; use o
   menu *Teclas* para mandá-los ao outro.
 

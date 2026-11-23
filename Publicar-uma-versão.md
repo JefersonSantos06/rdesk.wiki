@@ -7,14 +7,16 @@ Cada versão é um GitHub Release com os binários e um `release.json` assinado.
 | `rdesk-<versão>-windows-x86_64.zip` | O app (cliente + host) para Windows |
 | `rdesk-<versão>-linux-x86_64.tar.gz`, `…-linux-aarch64.tar.gz` | O app para Linux (PC e Raspberry/Orange Pi) |
 | `rdesk_<versão>_amd64.deb`, `…_arm64.deb` | O app como pacote Debian/Ubuntu/Raspberry Pi OS |
-| `rdesk-<versão>-macos-aarch64.tar.gz` | O `rdesk.app` para Mac com Apple Silicon (assinado com o certificado próprio do rdesk, não o da Apple: na primeira vez, botão direito → *Abrir*) |
+| `rdesk-host_<versão>_amd64.deb`, `…_arm64.deb` | Só o host (sem o app), para um computador só acessado; num servidor sem display, terminal, arquivos e túneis. Atualiza para o próprio pacote (plataformas `linux-x86_64-host`, `linux-aarch64-host` no `release.json`) |
+| `rdesk-host-<versão>-windows-x86_64.exe`, `.zip` | Só o host para Windows: o `.exe` é o download (`rdesk-host@servidor.exe`, que instala o serviço), o `.zip` é de onde o serviço se atualiza (plataforma `windows-x86_64-host`) |
+| `rdesk-<versão>-macos-aarch64.tar.gz` | O `rdesk.app` para Mac com Apple Silicon (assinado com o certificado próprio do rdesk, não o da Apple: na primeira vez, o macOS 15 em diante só abre por *Ajustes → Privacidade e Segurança → Abrir mesmo assim*) |
 | `rdesk-<versão>-android.apk` | O app do celular para Android (assinado com a chave de release do Android) |
 | `rdesk-<versão>-ios.ipa` | O app para iPhone, **sem assinatura**: o Sideloadly ou o AltStore assinam com o seu Apple ID ao instalar ([mobile/README.md](https://github.com/JefersonSantos06/rdesk/blob/main/mobile/README.md)) |
 | `rdesk-server-<versão>-linux-x86_64.tar.gz`, `…-linux-aarch64.tar.gz` | O servidor, com a unit do systemd |
 | `release.json` | Versão, versão do protocolo, SHA-256 e tamanho de cada arquivo |
 | `release.json.sig` | Assinatura Ed25519 do `release.json` (hex) |
 
-O app para Linux é compilado no Ubuntu 24.04 (precisa do PipeWire 1.x, para a captura no Wayland) e roda no Ubuntu 24.04 ou mais novo, no Debian 13 e no Raspberry Pi OS atual (trixie); no Debian 12 e no Ubuntu 22.04, compile a partir do código. O servidor é compilado no Ubuntu 22.04 e também roda em VPS com Debian 12. O app para Mac (Apple Silicon, macOS 11+) não tem assinatura da Apple: na primeira vez, botão direito → *Abrir* (ou `xattr -dr com.apple.quarantine rdesk.app`); como host, o macOS pede Gravação de Tela e Acessibilidade. O instalador do Windows (Inno Setup) entra na fase 9.
+O app para Linux (x86_64 e ARM64) é compilado no Ubuntu 22.04, o Linux mais antigo que ele atende (glibc 2.35, PipeWire 0.3), e roda no Ubuntu 22.04 ou mais novo, no Debian 12 ou mais novo e no Raspberry Pi OS (bookworm e trixie); o release falha se o programa passar a pedir uma glibc mais nova que a 2.35. O crate `libspa` pede cabeçalhos do PipeWire 0.3.65 ou mais novos, e o 22.04 tem os do 0.3.48: `.github/scripts/pipewire-headers.sh` baixa só os cabeçalhos do Debian 12 (com SHA-256 fixo), e o programa continua ligado à `libpipewire` do próprio 22.04, então uma função mais nova que a 0.3.48 quebra a compilação, não a abertura do app. O servidor também é compilado no Ubuntu 22.04 e roda em VPS com Debian 12. O app para Mac (Apple Silicon, macOS 11+) não tem assinatura da Apple: na primeira vez, botão direito → *Abrir* até o macOS 14, e *Ajustes → Privacidade e Segurança → Abrir mesmo assim* do 15 em diante (ou `xattr -dr com.apple.quarantine rdesk.app`); como host, o macOS pede Gravação de Tela e Acessibilidade. O instalador do Windows (Inno Setup) entra na fase 9.
 
 ## Configuração (uma vez)
 

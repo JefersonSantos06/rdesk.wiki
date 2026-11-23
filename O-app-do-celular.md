@@ -26,6 +26,13 @@ Com um Apple ID gratuito, a instalação vale **7 dias**: reinstale do mesmo jei
 - **Com servidor**: digite o endereço do servidor e toque em **Entrar pelo navegador**. É o mesmo login do computador (Google ou GitHub e o segundo fator), e no fim o navegador volta sozinho para o app.
 - **Sem servidor** (rede de casa ou Tailscale): **Usar nesta rede, sem servidor**. Depois, em **＋ Nesta rede**, coloque o nome, o **ID do host** (o computador mostra em *Este computador*) e o endereço (IP ou nome do Tailscale). No Android, o endereço pode ficar vazio se o computador anuncia na rede (mDNS). No iPhone, coloque sempre o endereço.
 
+### Mais de um servidor
+
+Toque no título da página de computadores (o servidor e o e-mail em uso) para **trocar de
+servidor** ou **adicionar servidor**. Cada servidor guarda o seu login e o seu e-mail; a
+lista mostra só os computadores do servidor em uso. Uma sessão aberta continua no servidor
+de onde veio. Também em *Configurações → Conta → Trocar servidor*.
+
 ## Usar
 
 Toque num computador para conectar. Tocar e segurar mostra as opções: **Arquivos**, **Terminal** e copiar o ID.
@@ -101,6 +108,88 @@ Se o computador pede a própria senha ou chave além do servidor, o app oferece 
   3. No computador, cole a linha em *Este computador → Segurança → Chaves SSH*.
 
   A partir daí, o celular entra com a digital ou o rosto. A chave fica no chip de segurança do celular e não sai dele, nem num backup.
+
+## Acessar este celular (Android, em teste)
+
+O celular Android também pode ser o acessado: quem se conectar a ele vê a tela dele e, com o **controle por toque** ligado, também toca, rola e digita nele.
+
+1. No app, em *Configurações → Este celular*, ligue **Permitir acesso a este celular**.
+2. O Android pergunta se o rdesk pode mostrar notificações (o aviso de que a tela está sendo compartilhada, e os pedidos de acesso) e gravar áudio (para mandar o som do celular). As duas são opcionais. Depois pergunta se o rdesk pode **gravar ou transmitir a tela inteira**: toque em **Iniciar**.
+3. Para entrar no celular, use uma destas formas:
+   - **Pelo servidor**: toque em **Adicionar ao meu servidor**. O celular aparece na sua lista de computadores, como qualquer outro.
+   - **Na rede local ou no Tailscale**: toque em **Definir uma senha** e conecte com o **ID do host** que a página mostra e o endereço do celular.
+
+Enquanto o acesso estiver ligado, a notificação *Compartilhando a tela deste celular* fica na barra. O botão **Parar** dela desliga tudo.
+
+O compartilhamento também acaba sozinho:
+
+- quando a tela bloqueia, porque o Android encerra a gravação;
+- quando você para a transmissão pelo próprio sistema.
+
+Nesses casos, volte em *Este celular* e ligue de novo, ou deixe **Ligar sozinho** ligado (abaixo). O Android pede a permissão a cada vez.
+
+### Quem entra
+
+Com **Perguntar antes de cada conexão** ligado (o padrão no celular), cada conexão nova mostra uma notificação *rdesk: permitir acesso?* com **Permitir** e **Recusar**. Sem resposta em 30 segundos, ou com a notificação descartada, a conexão é recusada. Uma reconexão da mesma sessão não pergunta de novo.
+
+### Ligar sozinho
+
+Com **Ligar sozinho**, o rdesk compartilha a tela e espera conexões quando o celular liga e quando é desbloqueado. Bloquear a tela encerra o compartilhamento.
+
+- **Com o controle por toque ligado**, o pedido do Android abre sozinho. Sem ele, o Android não deixa um app abrir telas em segundo plano, e uma notificação oferece o pedido com um toque.
+- O Android pergunta **"Gravar ou transmitir?" a cada vez**. Para não perguntar mais, libere o rdesk **uma vez** pelo USB, num computador com o [adb](https://developer.android.com/tools/adb):
+
+  ```
+  adb shell appops set dev.rdesk.rdesk PROJECT_MEDIA allow
+  ```
+
+  Isso funciona até o Android 13. No 14 e mais novos, o Android pode perguntar mesmo assim (não testado). Para desfazer: `adb shell appops set dev.rdesk.rdesk PROJECT_MEDIA default`.
+- O rdesk **não** destrava o celular: com bloqueio por PIN, senha ou digital, alguém precisa desbloqueá-lo.
+
+### Controle por toque
+
+O Android só deixa outro app tocar na tela por um **serviço de acessibilidade**, que você liga uma vez:
+
+1. Em *Este celular → Controle por toque*, toque em **Ligar** e depois em **Abrir ajustes**.
+2. Nos ajustes de acessibilidade do Android, toque em **rdesk: controle por toque**, ligue a chave e confirme.
+3. Se o Android disser que a configuração é **restrita** (acontece com apps instalados fora de uma loja, no Android 13 ou mais novo):
+   1. volte ao rdesk e toque em **Configuração restrita? Informações do app**;
+   2. toque em **⋮** e depois em **Permitir configurações restritas**;
+   3. repita os passos 1 e 2.
+
+O serviço só age enquanto o acesso estiver ligado e alguém estiver conectado. Ele não lê a tela, só o campo em que se digita. Forçar a parada do rdesk (em *Informações do app*) desliga o serviço, e aí é preciso ligar de novo.
+
+Do computador:
+
+| Do lado de lá | No celular |
+|---|---|
+| Botão esquerdo | Toca. Segurado, é o dedo encostado: arrasta, e parado vira toque longo |
+| Botão direito, Esc, botão Voltar do mouse | Voltar |
+| Botão do meio, tecla Windows | Início |
+| Tecla Menu, botão Avançar do mouse | Apps recentes |
+| Roda do mouse | Rola a lista sob o ponteiro |
+| Teclado | Digita no campo em foco; Backspace, Delete, Enter, setas, Home e End editam; Ctrl+A/C/X/V selecionam, copiam, recortam e colam |
+| Print Screen | Captura de tela; as teclas de volume mudam o volume |
+
+No app do computador, a barra de cima ganha **Voltar**, **Início** e **Recentes** quando o outro lado é um celular, e o menu da sessão tem **Notificações**, **Ajustes rápidos**, **Captura de tela** e **Bloquear o celular**. O que você digita vai como texto, então acentos, Ç e o teclado ABNT2 saem certos (com o app do computador desta versão ou mais novo; com um mais antigo, as letras saem como num teclado americano).
+
+### De um celular para outro
+
+No app do celular que acessa, quando o outro lado é um celular, a folha de ferramentas tem **Voltar**, **Início**, **Recentes** e **Notificações**, e a opção **Toques vão para o celular** (ligada): os seus dedos tocam o outro celular como estão, com pinça e gestos de dois dedos. Desligada, os gestos voltam a ser os de sempre, e a pinça amplia a imagem aqui.
+
+### Arquivos, área de transferência e som
+
+- **Arquivos**: o que o outro lado envia vai para *Download/rdesk*. Para ele ver e baixar o resto dos arquivos do celular, toque em **Permitir** em *Este celular → Arquivos* (o Android chama de *Acesso a todos os arquivos*).
+- **Área de transferência**: o que o outro lado copia chega à área de transferência do celular. O contrário não existe, porque o Android não deixa nenhum app ler o que foi copiado em segundo plano. Para mandar um texto do celular, abra o app do rdesk no celular e use *Enviar copiado* numa sessão.
+- **Som**: com a permissão de áudio, quem se conectar ouve o que o celular toca (Android 10 ou mais novo). Alguns apps não deixam o som deles ser gravado e ficam mudos.
+
+### Bom saber
+
+- **Movimento**: quando a tela inteira se mexe (rolar, abrir apps), o celular manda vídeo H.264 feito pelo chip de vídeo dele. Parada, a tela volta a ir em blocos nítidos.
+- **Resolução**: a tela vai com no máximo 1920 pixels no lado maior (o limite dos codificadores de vídeo dos celulares).
+- **Telas protegidas**: apps de banco e campos de senha aparecem pretos (o Android esconde do compartilhamento). No Android 15, as notificações com códigos também.
+- **Wake-on-LAN**: o celular não pode ser ligado pela rede, mas pode ligar outros computadores da rede dele quando o servidor pede.
+- **Terminal**: abre o shell do Android, com as permissões do app (poucas).
 
 ## Bom saber
 
