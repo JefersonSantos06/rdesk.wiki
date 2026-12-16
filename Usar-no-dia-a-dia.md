@@ -74,9 +74,9 @@ ela voltar):
 |---|---|
 | ● nome · **ms** | quem você está acessando e a latência (passe o mouse para ver se a ligação é direta ou pelo relay) |
 | **Monitor** | escolher qual tela ver, se o outro tiver várias; *Atualizar imagem* se algo ficou estranho |
-| **Qualidade** | *Auto* (se adapta à conexão: baixa a qualidade e o tamanho quando ela não acompanha, sobe quando folga; mostra o que escolheu), *Velocidade* (mais fluido, menos nítido), *Qualidade* (mais nítido); ou ajuste o fps e a qualidade à mão. Muda na hora. |
+| **Qualidade** | *Auto* (se adapta à conexão: baixa a qualidade e o tamanho quando ela não acompanha, sobe quando folga; mostra o que escolheu), *Velocidade* (mais fluido, menos nítido), *Qualidade* (mais nítido); ou ajuste o fps e a qualidade à mão. Muda na hora. E o **tamanho**: *Caber na janela* ou *Tamanho original* (um pixel de lá é um daqui; leve o mouse a uma borda para rolar a imagem). |
 | **Teclas** | enviar **Ctrl+Alt+Del** e a **tecla Windows** (em computadores Windows), **Alt+Tab**, **Caps Lock**, **Num Lock**, e ligar as **teclas de Mac** |
-| **Sessão** | ouvir o som do computador, **tela preta lá**, **bloquear o teclado e o mouse de lá**, **túnel de porta** e **reiniciar** (normal ou em modo de segurança). Aparece o que o outro computador oferece. |
+| **Sessão** | ouvir o som do computador, **bloquear o computador** (agora ou quando a sessão terminar), **tela preta lá**, **bloquear o teclado e o mouse de lá**, **túnel de porta** e **reiniciar** (normal ou em modo de segurança). Aparece o que o outro computador oferece. |
 | **Arquivos** | abre o painel de arquivos |
 | **Terminal** | abre o painel de terminal |
 | ⛶ | tela cheia |
@@ -113,6 +113,10 @@ dois sentidos, automaticamente (só com **controle total**; imagens entre comput
   Ouvir o computador*.
 - **Cursor**: sobre a imagem, o seu mouse fica com o formato do cursor de lá (I sobre texto,
   mãozinha em links, setas nas bordas), sem atraso (hosts Windows).
+- **Bloquear o computador agora** leva o outro computador à tela de entrada (como Win+L); a
+  sessão continua e mostra essa tela. **Bloqueá-lo quando a sessão terminar** faz isso ao
+  desconectar ou fechar a janela, e também se a conexão cair e não voltar em 30 s (numa
+  reconexão rápida, não bloqueia).
 - **Tela preta lá**: quem estiver no computador vê uma tela preta; você continua vendo a tela
   normal. Junto com **bloquear o teclado e o mouse de lá**, ninguém mexe enquanto você
   trabalha. Tudo volta ao normal quando a sessão termina (e Ctrl+Alt+Del lá devolve o teclado
@@ -124,9 +128,14 @@ dois sentidos, automaticamente (só com **controle total**; imagens entre comput
   impede o Windows de iniciar): a janela reconecta sozinha quando ele voltar; depois do modo
   de segurança, o próximo reinício é normal.
 
-Se outra pessoa já estiver conectada, a sua conexão é recusada com "em uso por …" (a sessão
-dela não cai). Se o dono ligou *Pedir permissão antes de cada sessão*, quem estiver lá precisa
-permitir.
+A qualidade, o tamanho, o som e o bloqueio ao terminar ficam **lembrados para cada
+computador**: a próxima janela dele começa como você a deixou. Os padrões para os outros (e
+*Esquecer*) ficam em *Configurações → Sessões remotas*.
+
+Se outra pessoa já estiver conectada, você assume o computador: a sessão dela é fechada com o
+aviso "*seu nome* assumiu este computador". Se o dono ligou *Pedir permissão antes de
+cada sessão*, quem estiver lá precisa permitir antes. Só um agente de IA espera: ele recebe
+"em uso por …" enquanto houver alguém conectado.
 
 ### Arquivos
 
@@ -167,6 +176,25 @@ para trocar.
 
 O painel **Info** mostra o computador, o sistema, o seu nível de acesso, a **rota**
 (direta ou relay), a latência, os quadros por segundo e a velocidade.
+
+### Só teclado e mouse
+
+Para usar o teclado e o mouse deste computador em outro cuja tela você já está vendo (um
+Mac ao lado do PC, por exemplo), sem abrir a imagem: no painel do computador ou no botão
+direito, **Só teclado e mouse**.
+
+- Abre uma janela pequena, sem imagem e sem som. Clique em **Usar em …**: o ponteiro some
+  daqui e o mouse e o teclado passam a mexer lá. No Windows vão junto a tecla Windows e o
+  Alt+Tab.
+- Para trazê-los de volta: **Ctrl+Alt+Esc** (num Mac, Ctrl+Option+Esc). A janela mostra o
+  atalho enquanto estiver capturando; trocar de janela também os devolve.
+- Ctrl+Alt+Del e **Desconectar** ficam na janela. A área de transferência continua
+  sincronizada.
+- O computador de lá não captura a tela nem o som: só aplica o teclado e o mouse, com a
+  permissão de teclado e mouse e os limites que ele mesmo põe. Um rdesk lá de antes desta
+  opção recusa com um aviso, e um acesso só de visualizar também.
+- O ponteiro de lá anda o quanto o seu andaria aqui, sem aceleração a mais, e não sai das
+  telas de lá.
 
 ## Quando a conexão cai
 

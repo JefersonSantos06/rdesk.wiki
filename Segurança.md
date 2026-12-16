@@ -74,6 +74,24 @@ porta (a senha/chave dele, só da rede local ou Tailscale). Quem tem acesso pelo
 o aviso de que ele está ligado, e essas sessões entram no histórico. Ligue só se precisar
 ([cenário G](Cenários-de-uso#g-servidor-e-rede-local-juntos-acesso-direto)).
 
+## Limites, bloqueio e sessões paradas
+
+Em *Este computador → Segurança*:
+
+- **O que as sessões podem fazer aqui**: um teto para todos, seja qual for o acesso que o
+  servidor deu a cada pessoa. Desligue o teclado e o mouse e quem tem controle total só vê a
+  tela; desligue arquivos, terminal, túneis, som, reiniciar ou a tela preta, e eles somem de
+  todas as sessões. Ver a tela é sempre permitido.
+- **Bloqueá-lo quando uma sessão terminar**: depois de toda sessão que viu a tela, o
+  computador vai para a tela de entrada (também se a conexão cair e não voltar em 30 s).
+  Quem acessa pode pedir o mesmo para uma sessão só, no menu *Sessão*.
+- **Encerrar sessões paradas**: sem nada vindo da sessão (teclas, mouse, arquivos, terminal,
+  túneis) por 5 min a 2 h, ela é encerrada, com um aviso um minuto antes. Quem acessa não
+  reconecta sozinho, e com o bloqueio ligado o computador é bloqueado.
+- **Permitir agentes de IA (MCP)**: desligado por padrão. Ligado, agentes de IA com uma
+  chave de agente podem abrir sessões aqui, até o teto escolhido logo abaixo, quando o
+  servidor também os permite neste computador. Veja [Agentes de IA](Agentes-de-IA-MCP).
+
 ## Se um computador for roubado ou comprometido
 
 - No seu app, selecione-o → **Avançado → Descadastrar do servidor…**. Ninguém mais entra
@@ -86,10 +104,15 @@ o aviso de que ele está ligado, e essas sessões entram no histórico. Ligue s�
 ## Boas práticas, em resumo
 
 1. Segundo fator guardado num lugar seguro (1Password).
-2. Compartilhe com **grupos** e com o **menor nível** que resolve (só visualizar, só
-   arquivos).
-3. Deixe o **acesso direto desligado** nos computadores cadastrados, a não ser que precise.
-4. Para computadores sensíveis, ligue o **cadeado extra**.
-5. Revogue **chaves de cadastro** quando terminar de usá-las.
-6. Confira de vez em quando o **histórico** dos seus computadores e a aba **Atividade** de
+2. Compartilhe com **grupos** e com o **menor perfil** que resolve (só visualizar, só
+   arquivos, ou um perfil sob medida). Para quem só precisa por um tempo, use um prazo
+   (*por 1 dia*, *por 7 dias*). Para suporte, um perfil que **pergunta antes** a quem está
+   no computador.
+3. Nos grupos, dê a cada membro só as permissões de que precisa para cuidar do grupo
+   (por exemplo, *gerencia computadores* em vez de *administrador*).
+4. Deixe o **acesso direto desligado** nos computadores cadastrados, a não ser que precise.
+5. Para computadores sensíveis, ligue o **cadeado extra**, o **bloqueio ao fim da sessão** e
+   o **encerramento de sessões paradas**.
+6. Revogue **chaves de cadastro** quando terminar de usá-las.
+7. Confira de vez em quando o **histórico** dos seus computadores e a aba **Atividade** de
    *Este computador* (logins que falharam).

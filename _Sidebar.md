@@ -14,6 +14,7 @@
 - [10. Problemas e soluções](Problemas-e-soluções)
 - [11. Desinstalar](Desinstalar)
 - [O app do celular](O-app-do-celular)
+- [Agentes de IA (MCP)](Agentes-de-IA-MCP)
 
 **Referência**
 

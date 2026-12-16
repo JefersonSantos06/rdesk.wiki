@@ -13,6 +13,14 @@ sem tela e para quem prefere o terminal. As mensagens da linha de comando são e
 Nos exemplos abaixo, troque `rdesk` pelo caminho do seu sistema. `rdesk --help` e
 `rdesk <comando> --help` mostram todas as opções.
 
+**No `rdesk-host`** (só o host, para um computador só acessado) existem apenas os comandos
+deste computador: `rdesk host …` ([Este computador](#este-computador-host)), `rdesk update`,
+`rdesk agent-keys` e, no Windows, `install`, `uninstall` e `service`. Ele não entra em conta
+nenhuma (não tem `login`, `whoami`, `server`), não vê nem gerencia outros computadores (não
+tem `machines`, `groups`, `users`) e não se conecta a eles (não tem `connect`, `shell`,
+`send`, `get`, `ls`, `tunnel`): entra no servidor com `rdesk host enroll` (ou o `install`) e
+usa só o token do próprio computador. Para tirá-lo do servidor, o dono o remove pelo app.
+
 ## Conta
 
 ```sh
@@ -49,6 +57,7 @@ computador da rede local.
 rdesk connect "PC da sala"              # abre a janela da sessão
 rdesk connect "PC da sala" --files      # já no painel de arquivos
 rdesk connect "PC da sala" --terminal   # já com um terminal
+rdesk connect "PC da sala" --input-only # só o teclado e o mouse, sem imagem (KVM por software)
 rdesk connect <ID>@192.168.0.20         # rede local, sem servidor
 
 rdesk send "PC da sala" relatorio.pdf fotos.zip              # envia para Downloads/rdesk de lá
@@ -61,6 +70,16 @@ rdesk machines wake "PC da sala"         # ligar pela rede (Wake-on-LAN, por out
 
 rdesk connect "PC da sala" --headless --frames 300   # teste de conexão: mostra latência, fps, velocidade
 ```
+
+### Agentes de IA
+
+```sh
+RDESK_AGENT_KEY=rdagent_... rdesk mcp        # servidor MCP (stdio) para um agente de IA
+rdesk mcp --key-file ~/.config/rdesk-agent   # a chave num arquivo (ou RDESK_AGENT_KEY_FILE)
+rdesk mcp                                    # a chave guardada neste computador (Usar neste computador, no app)
+```
+
+A chave nunca vai como argumento. Veja [Agentes de IA](Agentes-de-IA-MCP).
 
 Opções de login (para computadores com senha/chave própria): `--auth agent|password`,
 `--key SHA256:…` (qual chave do agente), `--password-ref op://…` (senha do 1Password),
@@ -76,8 +95,10 @@ rdesk machines unregister                                   # descadastra este c
 rdesk machines rename "PC da sala" "PC da sala 2"
 rdesk machines visibility "PC da sala" private|shared|everyone
 rdesk machines shares "PC da sala"                          # com quem está compartilhado
-rdesk machines share "PC da sala" --user maria@gmail.com:view --group Família
-#   níveis: control (padrão), view, files, terminal. Substitui a lista e muda para "shared".
+rdesk machines share "PC da sala" --user maria@gmail.com:view --group Família:Suporte
+#   perfis: control (padrão), view, files, terminal ou o nome de um perfil criado pelos
+#   admins. Substitui a lista e muda para "shared".
+rdesk machines profiles                                     # os perfis de acesso
 rdesk machines managers "PC da sala"                        # mostra os gestores
 rdesk machines managers "PC da sala" --set joao@gmail.com   # define (só o dono; --set vazio limpa)
 rdesk machines history "PC da sala"
@@ -102,6 +123,10 @@ rdesk groups list
 rdesk groups create Família
 rdesk groups add Família joao@gmail.com [--admin]
 rdesk groups role Família joao@gmail.com admin|member
+rdesk groups role Família joao@gmail.com add-members,add-machines,remove-machines
+#   permissões: add-members, remove-members, roles, add-machines, remove-machines, rename, delete
+rdesk groups add-computer Família "PC da sala" [--profile view]   # um computador que você gerencia
+rdesk groups remove-computer Família "PC da sala"
 rdesk groups remove Família joao@gmail.com
 rdesk groups rename Família "Família Silva"
 rdesk groups leave Família
